@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OzoneSpeaks — My Account</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo" style="display: inline-flex; align-items: center; gap: 0.6rem;">
+        <img src="favicon.svg" alt="" width="28" height="28" />
+        <span>OzoneSpeaks</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html#posts">Articles</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#newsletter">Newsletter</a>
+        <a href="sign in.html">Sign In</a>
+        <a href="login.html">Login</a>
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">☀️</button>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container account-layout">
+    <!-- Left Column: Profile Pic & Edit Info -->
+    <section class="glass-card account-card">
+      <p class="eyebrow">PROFILE</p>
+      <h2>Account Settings</h2>
+
+      <div class="avatar-row">
+        <div class="avatar-preview" id="avatar-preview">
+          <span id="avatar-initials">OS</span>
+        </div>
+        <div class="avatar-actions">
+          <label for="avatar-input" class="btn-primary btn-small">Upload Photo</label>
+          <input type="file" id="avatar-input" accept="image/*" hidden />
+          <button type="button" id="remove-avatar-btn" class="icon-btn">Remove</button>
+        </div>
+      </div>
+
+      <form id="profile-form" class="auth-form">
+        <div class="field-group">
+          <label for="profile-first-name">FIRST NAME *</label>
+          <input type="text" id="profile-first-name" required />
+        </div>
+
+        <div class="field-group">
+          <label for="profile-middle-name">MIDDLE NAME (OPTIONAL)</label>
+          <input type="text" id="profile-middle-name" />
+        </div>
+
+        <div class="field-group">
+          <label for="profile-last-name">LAST NAME *</label>
+          <input type="text" id="profile-last-name" required />
+        </div>
+
+        <div class="field-group">
+          <label for="profile-username">USERNAME *</label>
+          <input type="text" id="profile-username" required />
+        </div>
+
+        <div class="field-group">
+          <label for="profile-bio">SHORT BIO</label>
+          <textarea id="profile-bio" rows="3" placeholder="Tell readers a bit about yourself..."></textarea>
+        </div>
+
+        <p class="auth-feedback" id="profile-feedback" role="status" aria-live="polite"></p>
+        <button type="submit" class="btn-primary auth-btn">Save Profile</button>
+      </form>
+    </section>
+
+    <!-- Right Column: Create a Blog Post -->
+    <section class="glass-card account-card">
+      <p class="eyebrow">PUBLISH</p>
+      <h2>Create a Blog Post</h2>
+
+      <form id="create-post-form" class="auth-form">
+        <div class="field-group">
+          <label for="post-title-input">TITLE *</label>
+          <input type="text" id="post-title-input" placeholder="Your article headline" required />
+        </div>
+
+        <div class="field-group">
+          <label for="post-category-input">CATEGORY *</label>
+          <select id="post-category-input" required>
+            <option value="tech">Tech</option>
+            <option value="design">Design</option>
+            <option value="lifestyle">Lifestyle</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="post-excerpt-input">SHORT SUMMARY *</label>
+          <input type="text" id="post-excerpt-input" placeholder="A one-sentence teaser for the card" required />
+        </div>
+
+        <div class="field-group">
+          <label for="post-content-input">CONTENT *</label>
+          <textarea
+            id="post-content-input"
+            rows="6"
+            placeholder="Write your article here. Leave a blank line between paragraphs."
+            required
+          ></textarea>
+        </div>
+
+        <p class="auth-feedback" id="post-feedback" role="status" aria-live="polite"></p>
+        <button type="submit" class="btn-primary auth-btn">Publish Post</button>
+      </form>
+
+      <div class="my-posts-section">
+        <h3>Your Published Posts</h3>
+        <div id="my-posts-list" class="my-posts-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> OzoneSpeaks.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

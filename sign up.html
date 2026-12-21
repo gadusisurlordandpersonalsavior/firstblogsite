@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OzoneSpeaks — Modern Blog</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <header class="navbar">
+    <div class="container nav-content">
+  <a href="index.html" class="logo" style="display: inline-flex; align-items: center; gap: 0.6rem;">
+  <img src="favicon.svg" alt="" width="28" height="28" />
+  <span>OzoneSpeaks</span>
+</a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#posts">Articles</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#newsletter">Newsletter</a>
+        <a href="sign up.html">Sign Up</a>
+        <a href="login.html">Login</a>
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">☀️</button>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container auth-wrapper">
+    <section class="glass-card auth-box" aria-labelledby="signin-heading">
+      <div class="auth-intro">
+        <p class="eyebrow">MEMBER ACCESS</p>
+        <h1 id="signin-heading">Create Your Account</h1>
+        <p>Complete your profile details below to continue.</p>
+      </div>
+
+      <form action="samplepagehanler.html" method="GET" class="auth-form" id="signin-form" novalidate>
+        <div class="field-group">
+          <label for="first-name">FIRST NAME *</label>
+          <input type="text" id="first-name" name="first_name" placeholder="First Name" required />
+        </div>
+
+        <div class="field-group">
+          <label for="middle-name">MIDDLE NAME (OPTIONAL)</label>
+          <input type="text" id="middle-name" name="middle_name" placeholder="Middle Name" />
+        </div>
+
+        <div class="field-group">
+          <label for="last-name">LAST NAME *</label>
+          <input type="text" id="last-name" name="last_name" placeholder="Last Name" required />
+        </div>
+
+        <div class="field-group">
+          <label for="dob">DATE OF BIRTH *</label>
+          <input type="date" id="dob" name="dob" required />
+        </div>
+
+        <div class="field-group">
+          <label for="username">PICK A USERNAME *</label>
+          <input type="text" id="username" name="username" placeholder="Username" required />
+        </div>
+
+        <div class="field-group">
+          <label for="password">PASSWORD (CASE-SENSITIVE) *</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Password (min. 8 characters, case-sensitive)"
+            minlength="8"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="password-again">PASSWORD AGAIN (EXACT CASE-SENSITIVE MATCH) *</label>
+          <input
+            type="password"
+            id="password-again"
+            name="password_again"
+            placeholder="Re-enter exact password (case-sensitive)"
+            minlength="8"
+            required
+          />
+        </div>
+
+        <p class="auth-feedback" id="auth-feedback" role="status" aria-live="polite"></p>
+        <button type="submit" class="btn-primary auth-btn">Continue</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> OzoneSpeaks.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
